@@ -141,16 +141,20 @@ class TaskBoardController extends ChangeNotifier {
     });
   }
 
-  CollectionReference<Map<String, dynamic>> get _tasksCollection => _firestore!
-      .collection('users')
-      .doc(_userId)
-      .collection('tasks');
+  CollectionReference<Map<String, dynamic>> get _tasksCollection =>
+      _resolvedFirestore
+          .collection('users')
+          .doc(_userId)
+          .collection('tasks');
 
   CollectionReference<Map<String, dynamic>> get _completedTasksCollection =>
-      _firestore!
+      _resolvedFirestore
           .collection('users')
           .doc(_userId)
           .collection('completed_tasks');
+
+  FirebaseFirestore get _resolvedFirestore =>
+      _firestore ?? FirebaseFirestore.instance;
 
   Future<void> _removeExpiredCompletedTasksFromFirestore() async {
     if (_userId == null) {
