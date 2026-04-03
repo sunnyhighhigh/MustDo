@@ -260,51 +260,12 @@ class _AuthScreen extends StatefulWidget {
 
 class _AuthScreenState extends State<_AuthScreen> {
   static final GoogleSignIn _googleSignIn = GoogleSignIn.instance;
-  final TextEditingController _emailController = TextEditingController();
-  final TextEditingController _passwordController = TextEditingController();
-  bool _createAccount = false;
   bool _isSubmitting = false;
   String? _errorMessage;
 
   @override
   void dispose() {
-    _emailController.dispose();
-    _passwordController.dispose();
     super.dispose();
-  }
-
-  Future<void> _submit() async {
-    setState(() {
-      _isSubmitting = true;
-      _errorMessage = null;
-    });
-
-    try {
-      final email = _emailController.text.trim();
-      final password = _passwordController.text.trim();
-
-      if (_createAccount) {
-        await FirebaseAuth.instance.createUserWithEmailAndPassword(
-          email: email,
-          password: password,
-        );
-      } else {
-        await FirebaseAuth.instance.signInWithEmailAndPassword(
-          email: email,
-          password: password,
-        );
-      }
-    } on FirebaseAuthException catch (error) {
-      setState(() {
-        _errorMessage = error.message ?? 'Authentication failed.';
-      });
-    } finally {
-      if (mounted) {
-        setState(() {
-          _isSubmitting = false;
-        });
-      }
-    }
   }
 
   Future<void> _signInWithGoogle() async {
@@ -370,31 +331,12 @@ class _AuthScreenState extends State<_AuthScreen> {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      _createAccount
-                          ? 'Create your account to protect the app.'
-                          : 'Sign in to unlock your task list.',
+                      'Sign in with Google to unlock and sync your task list.',
                       style: theme.textTheme.bodyLarge,
                     ),
                     const SizedBox(height: 24),
-                    TextField(
-                      controller: _emailController,
-                      keyboardType: TextInputType.emailAddress,
-                      decoration: const InputDecoration(
-                        labelText: 'Email',
-                        border: OutlineInputBorder(),
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    TextField(
-                      controller: _passwordController,
-                      obscureText: true,
-                      decoration: const InputDecoration(
-                        labelText: 'Password',
-                        border: OutlineInputBorder(),
-                      ),
-                    ),
                     if (_errorMessage != null) ...[
-                      const SizedBox(height: 14),
+                      const SizedBox(height: 12),
                       Text(
                         _errorMessage!,
                         style: theme.textTheme.bodyMedium?.copyWith(
@@ -403,42 +345,17 @@ class _AuthScreenState extends State<_AuthScreen> {
                         ),
                       ),
                     ],
-                    const SizedBox(height: 20),
-                    SizedBox(
-                      width: double.infinity,
-                      child: FilledButton(
-                        onPressed: _isSubmitting ? null : _submit,
-                        child: Text(
-                          _isSubmitting
-                              ? 'Working...'
-                              : _createAccount
-                                  ? 'Create account'
-                                  : 'Sign in',
-                        ),
-                      ),
-                    ),
                     const SizedBox(height: 12),
                     SizedBox(
                       width: double.infinity,
                       child: OutlinedButton.icon(
                         onPressed: _isSubmitting ? null : _signInWithGoogle,
                         icon: const Icon(Icons.account_circle_outlined),
-                        label: const Text('Continue with Google'),
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    TextButton(
-                      onPressed: _isSubmitting
-                          ? null
-                          : () {
-                              setState(() {
-                                _createAccount = !_createAccount;
-                              });
-                            },
-                      child: Text(
-                        _createAccount
-                            ? 'Already have an account? Sign in'
-                            : 'Need an account? Create one',
+                        label: Text(
+                          _isSubmitting
+                              ? 'Connecting...'
+                              : 'Continue with Google',
+                        ),
                       ),
                     ),
                   ],
