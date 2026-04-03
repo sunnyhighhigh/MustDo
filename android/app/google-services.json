@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "749029874444",
+    "project_id": "mustdo-38007",
+    "storage_bucket": "mustdo-38007.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:749029874444:android:b0d034e9785ffd71274729",
+        "android_client_info": {
+          "package_name": "com.example.must_do_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBZd6c_l-K-FqCx2xGMZmkPBeqz9V7Pxt4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
