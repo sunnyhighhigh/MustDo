@@ -1,11 +1,11 @@
 {
-    "name": "must_do_app",
-    "short_name": "must_do_app",
+    "name": "Must Do",
+    "short_name": "Must Do",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#106d5b",
+    "theme_color": "#106d5b",
+    "description": "A focused task app for what must get done.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
