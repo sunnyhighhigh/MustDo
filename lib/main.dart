@@ -101,6 +101,7 @@ class _AppBootstrapState extends State<_AppBootstrap> {
                 }
 
                 return MustDoHomePage(
+                  userId: user.uid,
                   userEmail: user.email,
                   onSignOut: () => FirebaseAuth.instance.signOut(),
                 );
@@ -454,11 +455,13 @@ class _AuthScreenState extends State<_AuthScreen> {
 class MustDoHomePage extends StatefulWidget {
   const MustDoHomePage({
     super.key,
+    this.userId,
     this.userEmail,
     this.onSignOut,
     this.bannerMessage,
   });
 
+  final String? userId;
   final String? userEmail;
   final VoidCallback? onSignOut;
   final String? bannerMessage;
@@ -470,13 +473,14 @@ class MustDoHomePage extends StatefulWidget {
 class _MustDoHomePageState extends State<MustDoHomePage>
     with SingleTickerProviderStateMixin {
   final TextEditingController _taskController = TextEditingController();
-  final TaskBoardController _taskBoardController = TaskBoardController();
   late final AnimationController _waveController;
+  late final TaskBoardController _taskBoardController;
   bool _isAddButtonHovered = false;
 
   @override
   void initState() {
     super.initState();
+    _taskBoardController = TaskBoardController(userId: widget.userId);
     _waveController = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 6),
@@ -491,8 +495,8 @@ class _MustDoHomePageState extends State<MustDoHomePage>
     super.dispose();
   }
 
-  void _addTask() {
-    _taskBoardController.addTask(_taskController.text);
+  Future<void> _addTask() async {
+    await _taskBoardController.addTask(_taskController.text);
     _taskController.clear();
   }
 
@@ -589,7 +593,9 @@ class _MustDoHomePageState extends State<MustDoHomePage>
                                 child: TextField(
                                   controller: _taskController,
                                   textInputAction: TextInputAction.done,
-                                  onSubmitted: (_) => _addTask(),
+                                  onSubmitted: (_) {
+                                    _addTask();
+                                  },
                                   decoration: InputDecoration(
                                     hintText: 'Enter Task',
                                     filled: true,
@@ -615,7 +621,9 @@ class _MustDoHomePageState extends State<MustDoHomePage>
                                     _isAddButtonHovered = hovered;
                                   });
                                 },
-                                onPressed: _addTask,
+                                onPressed: () {
+                                  _addTask();
+                                },
                               ),
                             ],
                           )
@@ -626,7 +634,9 @@ class _MustDoHomePageState extends State<MustDoHomePage>
                               TextField(
                                 controller: _taskController,
                                 textInputAction: TextInputAction.done,
-                                onSubmitted: (_) => _addTask(),
+                                onSubmitted: (_) {
+                                  _addTask();
+                                },
                                 decoration: InputDecoration(
                                   hintText: 'Enter Task',
                                   filled: true,
@@ -646,13 +656,15 @@ class _MustDoHomePageState extends State<MustDoHomePage>
                                 isHovered: _isAddButtonHovered,
                                 isWide: isWide,
                                 isTablet: isTablet,
-                                onHoverChanged: (hovered) {
-                                  setState(() {
-                                    _isAddButtonHovered = hovered;
-                                  });
-                                },
-                                onPressed: _addTask,
-                              ),
+                              onHoverChanged: (hovered) {
+                                setState(() {
+                                  _isAddButtonHovered = hovered;
+                                });
+                              },
+                              onPressed: () {
+                                _addTask();
+                              },
+                            ),
                             ],
                           ),
                       ],
@@ -698,8 +710,9 @@ class _MustDoHomePageState extends State<MustDoHomePage>
                               padding: const EdgeInsets.only(bottom: 12),
                               child: _TaskCard(
                                 task: task,
-                                onChanged: (value) =>
-                                    _taskBoardController.toggleTask(task, value),
+                                onChanged: (value) {
+                                  _taskBoardController.toggleTask(task, value);
+                                },
                                 isWide: isWide,
                                 isTablet: isTablet,
                               ),
